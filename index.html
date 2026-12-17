@@ -1,47 +1,58 @@
 
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رادار بورس ایران</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101512;color:#eee;font-family:tahoma,Arial}
-header{background:#080d0a;padding:20px;text-align:center;border-bottom:2px solid #00c875}
-h1{color:#00e68a;margin:5px}
-.clock{color:#00e68a;font-size:20px;margin:12px}
+header{background:#080d0a;text-align:center;padding:25px 12px;border-bottom:3px solid #00c878}
+h1{color:#00d68a;margin:5px;font-size:27px}
+header p{color:#ddd}
+.clock{color:#00d68a;font-size:22px;margin-top:18px}
 .container{padding:15px}
-.panel{background:#1b2520;border:1px solid #304239;border-radius:12px;padding:15px;margin-bottom:15px}
-h2{font-size:17px;color:#00e68a}
+.panel{background:#1b2520;border:1px solid #34473e;border-radius:20px;padding:18px;margin-bottom:18px}
+h2{font-size:19px;color:#00d68a}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#0d1913;border-radius:15px;padding:20px 8px;text-align:center}
+.stat span{display:block;color:#ccc;margin-bottom:15px}
+.stat strong{color:#00d68a;font-size:17px}
 .groups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-button{background:#087c4b;color:white;border:0;border-radius:8px;padding:13px;font-size:16px}
-button.active{background:#00d47b;color:#07130c}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#101a14;padding:15px;border-radius:9px;text-align:center}
-.value{font-size:19px;color:#00e68a;margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:12px 5px;border-bottom:1px solid #34443a;text-align:center}
-th{color:#00e68a}
+button{background:#087c4b;color:white;border:0;border-radius:12px;padding:17px 5px;font-size:17px}
+button.active{background:#00d68a;color:#07140d}
+button:active{opacity:.7}
+#symbols{margin-top:15px;line-height:2.2}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}
+td,th{padding:12px 4px;border-bottom:1px solid #34473e}
+th{color:#00d68a}
+.status{color:#00d68a}
+.refresh{width:100%;margin-top:10px}
 .note{color:#aaa;font-size:12px;line-height:2}
+input{width:100%;padding:13px;background:#0d1913;color:white;border:1px solid #34473e;border-radius:10px;font-size:16px}
 </style>
 </head>
 <body>
 <header>
 <h1>رادار بورس ایران</h1>
-<div>تحلیل هوشمند بازار سرمایه</div>
-<div class="clock" id="clock">--:--:--</div>
+<p>تحلیل هوشمند بازار سرمایه</p>
+<div class="clock" id="clock">در حال نمایش ساعت...</div>
 </header>
+
 <div class="container">
-<div class="panel">
+
+<section class="panel">
 <h2>وضعیت بازار</h2>
 <div class="stats">
-<div class="stat">شاخص کل<div class="value">در انتظار اتصال</div></div>
-<div class="stat">شاخص هم‌وزن<div class="value">در انتظار اتصال</div></div>
-<div class="stat">ارزش معاملات<div class="value">در انتظار اتصال</div></div>
-<div class="stat">حجم معاملات<div class="value">در انتظار اتصال</div></div>
+<div class="stat"><span>شاخص کل</span><strong>در انتظار اتصال</strong></div>
+<div class="stat"><span>شاخص هم‌وزن</span><strong>در انتظار اتصال</strong></div>
+<div class="stat"><span>ارزش معاملات</span><strong>در انتظار اتصال</strong></div>
+<div class="stat"><span>حجم معاملات</span><strong>در انتظار اتصال</strong></div>
 </div>
-</div>
-<div class="panel">
+</section>
+
+<section class="panel">
 <h2>گروه‌بندی نمادها</h2>
 <div class="groups">
 <button onclick="showGroup('الف',this)">الف</button>
@@ -49,41 +60,73 @@ th{color:#00e68a}
 <button onclick="showGroup('ج',this)">ج</button>
 <button onclick="showGroup('د',this)">د</button>
 </div>
+<div id="symbols">برای مشاهده نمادها یک گروه را انتخاب کنید.</div>
+</section>
+
+<section class="panel">
+<h2>جستجوی نماد</h2>
+<input id="search" placeholder="نام یا نماد را وارد کنید">
+<p class="note">پس از اتصال اطلاعات بازار، جستجو در فهرست نمادها فعال می‌شود.</p>
+</section>
+
+<section class="panel">
+<h2>۱۰ صف خرید برتر</h2>
+<table><thead><tr><th>نماد</th><th>قیمت</th><th>قدرت صف</th></tr></thead>
+<tbody><tr><td colspan="3" class="status">در انتظار اتصال اطلاعات واقعی</td></tr></tbody></table>
+</section>
+
+<section class="panel">
+<h2>۱۰ صف فروش برتر</h2>
+<table><thead><tr><th>نماد</th><th>قیمت</th><th>قدرت صف</th></tr></thead>
+<tbody><tr><td colspan="3" class="status">در انتظار اتصال اطلاعات واقعی</td></tr></tbody></table>
+</section>
+
+<section class="panel">
+<h2>بیشترین رشد بازار</h2>
+<p class="status">در انتظار اتصال</p>
+</section>
+
+<section class="panel">
+<h2>بیشترین افت بازار</h2>
+<p class="status">در انتظار اتصال</p>
+</section>
+
+<section class="panel">
+<h2>ورود و خروج پول حقیقی</h2>
+<p class="status">در انتظار اتصال اطلاعات بازار</p>
+</section>
+
+<section class="panel">
+<h2>وضعیت اتصال اطلاعات</h2>
+<p class="status" id="connection">منبع اطلاعات بورس هنوز متصل نشده است.</p>
+<button class="refresh" onclick="checkConnection()">بررسی اتصال</button>
+<p class="note">اطلاعات تا زمان اتصال منبع معتبر، نمایش داده نمی‌شوند.</p>
+</section>
+
+<p class="note" style="text-align:center">رادار بورس ایران | تحلیل هوشمند بازار سرمایه</p>
 </div>
-<div class="panel">
-<h2 id="groupTitle">نمادهای گروه الف</h2>
-<table>
-<thead><tr><th>نماد</th><th>قیمت</th><th>درصد</th></tr></thead>
-<tbody id="symbols">
-<tr><td colspan="3">برای دریافت اطلاعات واقعی بازار باید منبع داده متصل شود.</td></tr>
-</tbody>
-</table>
-</div>
-<div class="panel">
-<h2>رادار صف‌های خرید و فروش</h2>
-<p>۱۰ صف برتر خرید: در انتظار اتصال داده</p>
-<p>۱۰ صف برتر فروش: در انتظار اتصال داده</p>
-</div>
-<div class="panel">
-<h2>اطلاعات سامانه</h2>
-<p>نسخه اولیه رادار بورس</p>
-<p class="note">قیمت‌ها و صف‌ها هنوز به منبع آنلاین متصل نشده‌اند. پس از راه‌اندازی رابط داده، اطلاعات واقعی نمایش داده خواهد شد.</p>
-</div>
-</div>
+
 <script>
 function updateClock(){
-document.getElementById('clock').textContent=
-new Date().toLocaleTimeString('fa-IR');
+ const now=new Date();
+ document.getElementById('clock').textContent=
+ new Intl.DateTimeFormat('fa-IR',{
+ timeZone:'Asia/Tehran',
+ hour:'2-digit',minute:'2-digit',second:'2-digit'
+ }).format(now);
 }
 setInterval(updateClock,1000);
 updateClock();
 
 function showGroup(name,btn){
-document.getElementById('groupTitle').textContent='نمادهای گروه '+name;
-document.querySelectorAll('.groups button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-document.getElementById('symbols').innerHTML=
-'<tr><td colspan="3">نمادهای گروه '+name+' پس از اتصال اطلاعات بازار نمایش داده می‌شوند.</td></tr>';
+ document.querySelectorAll('.groups button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ document.getElementById('symbols').textContent=
+ 'نمادهای گروه '+name+' پس از اتصال فهرست معتبر بازار نمایش داده می‌شوند.';
+}
+function checkConnection(){
+ document.getElementById('connection').textContent=
+ 'اتصال منبع داده هنوز تنظیم نشده است.';
 }
 </script>
 </body>
